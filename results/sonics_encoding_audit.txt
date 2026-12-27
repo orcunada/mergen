@@ -1,0 +1,58 @@
+SONICS audio-encoding audit -- 19 November 2026
+
+Method: twelve clips were pulled by HTTP range request from three separate
+zip parts of the released archive. Each clip's MPEG frame header was parsed
+by hand AND cross-checked against libsndfile, independently.
+
+FINDING: every SONICS synthetic clip is MPEG-2 Layer III at 16000 Hz.
+
+part file                       MPEG header              libsndfile
+   1 fake_00001_suno_0.mp3      MPEG2 L3 16000 Hz        16000 Hz
+   1 fake_00001_suno_1.mp3      MPEG2 L3 16000 Hz        16000 Hz
+   1 fake_02867_udio_1.mp3      MPEG2 L3 16000 Hz        16000 Hz
+   1 fake_02868_suno_0.mp3      MPEG2 L3 16000 Hz        16000 Hz
+   5 fake_22371_udio_0.mp3      MPEG2 L3 16000 Hz        16000 Hz
+   5 fake_22371_udio_1.mp3      MPEG2 L3 16000 Hz        16000 Hz
+   5 fake_25220_udio_0.mp3      MPEG2 L3 16000 Hz        16000 Hz
+   5 fake_25220_udio_1.mp3      MPEG2 L3 16000 Hz        16000 Hz
+  10 fake_50960_suno_0.mp3      MPEG2 L3 16000 Hz        16000 Hz
+  10 fake_50960_suno_1.mp3      MPEG2 L3 16000 Hz        16000 Hz
+  10 fake_53221_suno_0.mp3      MPEG2 L3 16000 Hz        16000 Hz
+  10 fake_53221_suno_1.mp3      MPEG2 L3 16000 Hz        16000 Hz
+  -> 12 of 12 agree. Two generators, three separate archive parts.
+
+CONCLUSIONS
+
+1. Nyquist = 8 kHz. There is NO content above 8 kHz anywhere in SONICS.
+
+2. The mean bit rate in fake_songs.csv is 36889 bps (VBR); measured 85 %
+   rolloff is 3243 Hz and energy above 8 kHz is about 1.6e-14. The effective
+   band is therefore 0 to 6 kHz.
+
+3. No measurement that rests on the 8 to 15 kHz band is valid on this
+   dataset, because that band is not in the data. Resampling a 16 kHz source
+   to 44.1 kHz does not restore a band that was never there.
+
+4. SONICS ships NO audio for the real songs: real_songs.csv carries YouTube
+   identifiers only. The HuggingFace repository contains ten
+   fake_songs/part_*.zip archives (31 GiB) and no real_songs directory. Any
+   bona-fide class used with this benchmark is therefore brought from
+   somewhere else, by whoever is running the evaluation.
+
+5. The encoding difference is correlated with the class label: synthetic
+   music is 16 kHz, while GTZAN human music is 22.05 kHz. The question "is
+   there energy between 8 and 11 kHz?" separates those two classes without
+   reference to Suno or Udio at all.
+
+   Speech is also 16 kHz, so the speech side of the bona-fide class is not
+   affected the same way, and the measured specificities follow that
+   prediction. From results/numbers.json, gradient boosting: on the
+   uncontrolled view, 96.5 % on speech against 95.9 % on music, barely a
+   gap; under the encoding-matched control, 98.6 % on speech against 77.4 %
+   on music. The music side carries the whole loss, which is what a
+   channel-borne confound looks like.
+
+NOTE: the Suno-against-Udio result is EXEMPT from this problem, because both
+classes come from the same corpus at the same encoding. That measurement is
+in results/numbers.json and is reported in the generator-identification table
+of the paper.

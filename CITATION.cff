@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this software or its results, please cite the paper."
+title: "MERGEN: A Controlled Protocol for AI-Generated Music Detection and What It Reveals About the Standard Evaluation Set -- code and results"
+abstract: >-
+  Code, selection manifests and results for MERGEN, a detector of
+  AI-generated music, and for the controlled protocol used to validate it. Includes the encoding-matched
+  control that separates generator artifacts from recording-channel
+  artifacts, and streaming readers that analyse public corpora by HTTP range
+  request without redistributing audio.
+type: software
+authors:
+  - family-names: Ada
+    given-names: Osman Orçun
+    affiliation: "Department of Artificial Intelligence and Data Engineering, Ankara University"
+  - family-names: Takan
+    given-names: Savaş
+    affiliation: "Department of Artificial Intelligence and Data Engineering, Ankara University"
+license: MIT
+repository-code: "https://github.com/orcunada/mergen"
+keywords:
+  - AI-generated music detection
+  - audio deepfake detection
+  - dataset confound
+  - shortcut learning
+  - evaluation protocol
+  - music information retrieval

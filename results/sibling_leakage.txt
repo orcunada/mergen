@@ -1,0 +1,36 @@
+SONICS sibling-pair (fake_<id>_suno_0 / _1) leakage measurement
+mergen/exp_sibling_leakage.py -- 5000 SONICS clips, 32 features, no audio file
+was touched.
+
+Task: Suno against Udio. Both classes come from the same corpus at the same
+encoding of roughly 37 kbps, so nothing here is confounded by the recording
+channel and the only question is the split rule.
+
+n = 5000   Udio = 2522   Suno = 2478   ids = 2526
+clips whose sibling is also in this matrix: 4948 (99.0 %)
+
+--- (1) distance in feature space (32-d, z-scored) ---
+sibling pairs             n=2474  median 5.44  mean 5.67  p10 3.71
+same-generator non-sibs   n=2474  median 7.12  mean 7.38  p10 4.90
+ratio of medians: 1.31x
+1-NN is the clip's own sibling: 0.9 % of clips that have one (chance ~0.020 %)
+-> Siblings are NOT near-duplicates. They are two separate generations from
+   the same prompt, and the feature space says so.
+
+--- (2) same model, two split rules, 5 seeds ---
+gradient-boosting  group=id 97.81 +- 0.08   group=file 97.49 +- 0.24   delta -0.32
+logistic           group=id 98.72 +- 0.39   group=file 98.52 +- 0.24   delta -0.20
+
+--- (3) within one leaky run: did having your sibling in train help? ---
+gradient-boosting  mean per-clip advantage +0.22 points (sd 0.99)
+logistic           mean per-clip advantage -0.09 points (sd 0.36)
+
+CONCLUSION: there is no evidence that sibling pairs inflate the test score.
+The measured effect cannot be distinguished from zero and its sign is not
+consistent between the two models or between the two measurements. Grouping
+by id is still the right rule, and it costs nothing, but it is not a threat
+to the scores reported in this study.
+
+SCOPE: this measurement was made on the Suno-against-Udio task. On the
+AI-against-human task the mechanism is the same, a test clip's sibling being
+present in training, and its magnitude came out at about zero there too.

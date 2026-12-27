@@ -1,0 +1,33 @@
+{
+ "checked": "2026-12-04T05:47:29",
+ "corpora": [
+  "fsdd",
+  "gtzan",
+  "ia-78rpm",
+  "librispeech",
+  "sonics-chirp-v3",
+  "sonics-heldout",
+  "sonics-udio-120s",
+  "speech-commands"
+ ],
+ "corpora_beyond_manifest": [
+  "fakemusiccaps"
+ ],
+ "manifest_clips": 8327,
+ "cached_clips": 8327,
+ "in_manifest_not_cached": 0,
+ "cached_not_in_manifest": 0,
+ "cached_beyond_manifest": 788,
+ "agrees": true,
+ "per_file": {
+  "fakemusiccaps": 788,
+  "fsdd": 600,
+  "gtzan": 999,
+  "ia-78rpm": 320,
+  "librispeech": 1009,
+  "sonics-heldout": 599,
+  "sonics": 2300,
+  "speech-commands": 2500
+ },
+ "cache": "waveforms_v1"
+}

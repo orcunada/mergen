@@ -1,0 +1,70 @@
+# Audio is never committed: the corpora are public and are streamed on demand
+# by mergen/remote.py. What the repository carries is the selection, not the
+# bytes -- manifest/clips.jsonl names every archive member that was used.
+data/raw/
+data/extracted/
+data/features/
+data/features_v3/
+data/*.log
+data/sonics_part_index.json
+# The raw-waveform cache the published detectors read, and the frozen-encoder
+# outputs derived from it. Both are large, both are derived by a deterministic
+# pass from the same manifest, and neither is a result.
+data/waveforms_v1/
+data/aasist_embeddings.npz
+logs/
+
+# Binary working files, not source.
+*.zip
+*.docx
+*.bak
+
+# A compiled PDF is a build product, not source. The exception is
+# tex/figures/: pdflatex reads those, so without them a fresh clone cannot
+# compile tex/mergen.tex until `make figures` has run. They are generated from
+# results/*.json, which is committed, so they are reproducible either way; they
+# are kept so that the .tex compiles on its own, the way a journal will try it.
+*.pdf
+!tex/figures/*.pdf
+
+# editor and OS leftovers
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# scratch output of `make determinism`
+build/
+
+# Someone else's code, at a pinned commit. mergen/aasist.py prints the clone
+# command and verifies the weights' checksum; vendoring it here would put a
+# second copy of an upstream repository in this history.
+third_party/
+
+# LaTeX intermediates. `make paper` writes these beside the source and
+# `make clean` removes them; nothing reads them that pdflatex cannot rebuild.
+tex/*.aux
+tex/*.bbl
+tex/*.blg
+tex/*.dvi
+tex/*.log
+tex/*.out
+tex/*.toc
+.pytest_cache/
+
+# Working material kept on disk and out of the record: drafts, superseded
+# snapshots and development-phase result tables that earlier versions of this
+# work produced. They are superseded by results/, and this article cites the
+# repository for the numbers it reports, so publishing a superseded snapshot
+# beside them would invite a reader to quote the wrong one.
+private/
+
+# Venue formatting. A journal's own layout is assembled from tex/mergen.tex by
+# scripts 11 and 12; it is that venue's requirement rather than part of the
+# study, so neither the assembled files nor the assembling scripts belong in
+# the record of the work itself.
+springer/
+gonderim_multimedia_systems/
+scripts/11_build_springer.py
+scripts/12_build_submission_package.py

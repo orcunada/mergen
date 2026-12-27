@@ -1,0 +1,28 @@
+# Pinned to the versions these results were produced with.
+# soundfile needs libsndfile >= 1.1 built with LAME: the encoding-matched
+# control writes MP3, and a build without it raises EncodingError rather than
+# silently skipping the control.
+numpy==2.0.2
+scipy==1.13.1
+pandas==2.3.3
+scikit-learn==1.6.1
+librosa==0.11.0
+soundfile==0.13.1
+soxr==0.5.0.post1
+matplotlib==3.9.4
+
+# Only reached when the interpreter has no trust store of its own, which is
+# the default state of a python.org macOS build until its
+# Install Certificates.command has been run. mergen/remote.py falls back to
+# this bundle rather than letting every HTTPS read fail. matplotlib pulls it
+# in anyway; pinned here because the pipeline now depends on it.
+certifi==2026.11.20
+
+# The learned baseline (scripts/07_cnn_baseline.py) only. Everything else in
+# the paper builds without it; without torch the representation table and
+# figure lose their convolutional row and say so.
+torch==2.8.0
+
+# Tests only: `pytest mergen/test_mergen.py mergen/test_models.py`. Both files
+# also run as plain scripts, so this is a convenience, not a requirement.
+# pytest==8.3.4
