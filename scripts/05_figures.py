@@ -79,11 +79,22 @@ plt.rcParams.update({
 
 
 def save(fig, out: pathlib.Path, name: str) -> list[pathlib.Path]:
-    """Vector for the paper, raster for everything else."""
+    """Vector for the paper, raster for everything else.
+
+    The PDF backend stamps the wall-clock time into ``/CreationDate``, so two
+    runs of this script over identical data produced files that differed in
+    nothing else. Committed figures then showed up as modified after every
+    build, which trains a reader to ignore the diff on exactly the files whose
+    content should be checked. ``CreationDate: None`` omits the field; the
+    remaining ``/Producer`` records the matplotlib version, which is pinned in
+    requirements.txt and is worth keeping. The PNG backend writes no date and
+    needs nothing here.
+    """
     paths = []
     for ext in ("pdf", "png"):
         p = out / f"{name}.{ext}"
-        fig.savefig(p)
+        fig.savefig(p, **({"metadata": {"CreationDate": None}}
+                          if ext == "pdf" else {}))
         paths.append(p)
     plt.close(fig)
     return paths
