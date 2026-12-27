@@ -1,0 +1,7 @@
+Scope of the MIT licence in LICENSE
+===================================
+
+This licence covers the code and the generated result files only. The audio
+corpora analysed are distributed by their own publishers under their own
+terms; none of it is redistributed here. mergen/sources.py records each
+corpus's licence and citation.

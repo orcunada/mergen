@@ -144,6 +144,7 @@ repository exists so that the paper's numbers can be checked.
 
 ## Licence
 
-MIT, see `LICENSE`. The corpora and the published model weights carry their
+MIT, see `LICENSE`. It covers the code and the generated result files only,
+as `NOTICE` states: the corpora and the published model weights carry their
 own licences and are not redistributed here; `mergen/sources.py` records the
 licence and citation of each source.
